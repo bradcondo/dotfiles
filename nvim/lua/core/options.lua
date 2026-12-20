@@ -27,7 +27,7 @@ set.cursorline = true -- highlight the current cursor line
 vim.api.nvim_create_autocmd({ "BufReadPost" }, {
   pattern = { "*" },
   callback = function()
-    vim.api.nvim_exec('silent! normal! g`"zv', false)
+    vim.cmd('silent! normal! g`"zv')
   end,
 })
 
@@ -59,11 +59,11 @@ set.iskeyword:append("-") -- consider string-string as whole word
 local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = true })
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.on_yank()
   end,
   group = highlight_group,
   pattern = "*",
 })
 
--- avante
+-- one global statusline
 vim.opt.laststatus = 3

@@ -1,6 +1,6 @@
 return {
   {
-    "kyazdani42/nvim-tree.lua", -- Tree File Explorer
+    "nvim-tree/nvim-tree.lua", -- Tree File Explorer
     event = { "VimEnter", "BufEnter" },
     dependencies = {
       "nvim-tree/nvim-web-devicons",
@@ -67,7 +67,7 @@ return {
         end
 
         -- open the tree
-        require("nvim-tree").tree.open()
+        require("nvim-tree.api").tree.open()
       end
 
       vim.api.nvim_create_autocmd({ "VimEnter" }, { callback = open_nvim_tree })

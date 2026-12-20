@@ -20,8 +20,12 @@ bind("n", "<leader>sd", require("telescope.builtin").diagnostics, { desc = "[S]e
 
 --
 -- Diagnostic keymaps
-bind("n", "[d", vim.diagnostic.goto_prev, { desc = "Go to previous diagnostic message" })
-bind("n", "]d", vim.diagnostic.goto_next, { desc = "Go to next diagnostic message" })
+bind("n", "[d", function()
+  vim.diagnostic.jump({ count = -1, float = true })
+end, { desc = "Go to previous diagnostic message" })
+bind("n", "]d", function()
+  vim.diagnostic.jump({ count = 1, float = true })
+end, { desc = "Go to next diagnostic message" })
 bind("n", "<leader>e", vim.diagnostic.open_float, { desc = "Open floating diagnostic message" })
 bind("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostics list" })
 
@@ -62,9 +66,9 @@ bind("n", "<leader>t", ":ToggleBool<CR>")
 
 -- Remove unused variables and imports in TypeScript
 bind("n", "<leader>ru", function()
-  vim.lsp.buf.execute_command({
-    command = "_typescript.removeUnused",
-    arguments = { vim.api.nvim_buf_get_name(0) },
+  vim.lsp.buf.code_action({
+    context = { only = { "source.removeUnused.ts" }, diagnostics = {} },
+    apply = true,
   })
 end, { desc = "[R]emove [U]nused variables and imports in TypeScript" })
 
@@ -120,3 +124,8 @@ vim.api.nvim_create_user_command("OrganizeImports", organize_imports, {})
 bind("n", "<leader>oi", function()
   organize_imports()
 end, { desc = "[O]rganize [i]mports" })
+
+-- Quick question to Claude in a popup; in visual mode the selection is included
+bind({ "n", "x" }, "<leader>cq", function()
+  require("core.ask").ask()
+end, { desc = "Claude: quick question (includes selection)" })

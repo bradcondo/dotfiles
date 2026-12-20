@@ -1,162 +1,48 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
+# ~/.zshrc
 
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:/usr/local/bin:$PATH
+# ---------------------------------------------------------------- History
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt extended_history share_history hist_verify
+setopt hist_ignore_dups hist_ignore_space hist_expire_dups_first
 
-# Path to your oh-my-zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
+# ---------------------------------------------------------------- Options
+setopt auto_cd auto_pushd pushd_ignore_dups pushd_minus
+setopt interactive_comments long_list_jobs complete_in_word always_to_end
+unsetopt flow_control
 
-# Set name of the theme to load --- if set to "random", it will
-# load a random theme each time oh-my-zsh is loaded, in which case,
-# to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-#ZSH_THEME="af-magic"
-ZSH_THEME="powerlevel10k/powerlevel10k"
+# ---------------------------------------------------------------- Keys
+bindkey -e                                    # emacs keys, even with EDITOR=nvim
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search edit-command-line
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+zle -N edit-command-line
+bindkey '^[[A' up-line-or-beginning-search    # Up: history matching what's typed
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+bindkey '^[[1;5C' forward-word                # Ctrl-Right
+bindkey '^[[1;5D' backward-word               # Ctrl-Left
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[[3~' delete-char
+bindkey '^[[Z' reverse-menu-complete          # Shift-Tab
+bindkey '^X^E' edit-command-line              # Ctrl-X Ctrl-E: edit command in nvim
 
-# Set list of themes to pick from when loading at random
-# Setting this variable when ZSH_THEME=random will cause zsh to load
-# a theme from this variable instead of looking in $ZSH/themes/
-# If set to an empty array, this variable will have no effect.
-# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
-
-# Uncomment the following line to use case-sensitive completion.
-# CASE_SENSITIVE="true"
-
-# Uncomment the following line to use hyphen-insensitive completion.
-# Case-sensitive completion must be off. _ and - will be interchangeable.
-# HYPHEN_INSENSITIVE="true"
-
-# Uncomment one of the following lines to change the auto-update behavior
-# zstyle ':omz:update' mode disabled  # disable automatic updates
-# zstyle ':omz:update' mode auto      # update automatically without asking
-# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
-
-# Uncomment the following line to change how often to auto-update (in days).
-# zstyle ':omz:update' frequency 13
-
-# Uncomment the following line if pasting URLs and other text is messed up.
-# DISABLE_MAGIC_FUNCTIONS="true"
-
-# Uncomment the following line to disable colors in ls.
-# DISABLE_LS_COLORS="true"
-
-# Uncomment the following line to disable auto-setting terminal title.
-# DISABLE_AUTO_TITLE="true"
-
-# Uncomment the following line to enable command auto-correction.
-# ENABLE_CORRECTION="true"
-
-# Uncomment the following line to display red dots whilst waiting for completion.
-# You can also set it to another string to have that shown instead of the default red dots.
-# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
-# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
-# COMPLETION_WAITING_DOTS="true"
-
-# Uncomment the following line if you want to disable marking untracked files
-# under VCS as dirty. This makes repository status check for large repositories
-# much, much faster.
-# DISABLE_UNTRACKED_FILES_DIRTY="true"
-
-# Uncomment the following line if you want to change the command execution time
-# stamp shown in the history command output.
-# You can set one of the optional three formats:
-# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
-# or set a custom format using the strftime function format specifications,
-# see 'man strftime' for details.
-# HIST_STAMPS="mm/dd/yyyy"
-
-# Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
-
-# Which plugins would you like to load?
-# Standard plugins can be found in $ZSH/plugins/
-# Custom plugins may be added to $ZSH_CUSTOM/plugins/
-# Example format: plugins=(rails git textmate ruby lighthouse)
-# Add wisely, as too many plugins slow down shell startup.
-plugins=(z git zsh-autosuggestions zsh-syntax-highlighting web-search brew macos)
-
-source $ZSH/oh-my-zsh.sh
-
-# User configuration
-
-# export MANPATH="/usr/local/man:$MANPATH"
-
-# You may need to manually set your language environment
-# export LANG=en_US.UTF-8
-
-# Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='mvim'
-# fi
-
-# Compilation flags
-# export ARCHFLAGS="-arch x86_64"
-
-# Set personal aliases, overriding those provided by oh-my-zsh libs,
-# plugins, and themes. Aliases can be placed here, though oh-my-zsh
-# users are encouraged to define aliases within the ZSH_CUSTOM folder.
-# For a full list of active aliases, run `alias`.
-#
-# Example aliases
-# alias zshconfig="mate ~/.zshrc"
-# alias ohmyzsh="mate ~/.oh-my-zsh"
-alias zshrc="nvim ~/.zshrc"
-alias src="source ~/.zshrc"
-alias vim="nvim"
-alias nvc="nvim ~/.config/nvim"
-alias df="nvim ~/Code/dotfiles"
-alias ssl="local-ssl-proxy --key ~/Code/hooplocal.dev-key.pem --cert ~/Code/hooplocal.dev.pem --source 443 --target"
-
-# Enable command history in iex
-export ERL_AFLAGS="-kernel shell_history enabled"
-
-# Prevent homebrew from auto updating
+# ---------------------------------------------------------------- Environment
+export EDITOR=nvim
+export VISUAL=nvim
+export ERL_AFLAGS="-kernel shell_history enabled"   # history in iex
 export HOMEBREW_NO_AUTO_UPDATE=1
-
-# ASDF
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
-
-# # ASDF Erlang Configuration Options
-# export KERL_CONFIGURE_OPTIONS="--disable-debug \
-#       --disable-silent-rules \
-#       --enable-dynamic-ssl-lib \
-#       --disable-hipe \
-#       --enable-shared-zlib \
-#       --enable-smp-support \
-#       --enable-threads \
-#       --enable-wx \
-#       --with-ssl=$(brew --prefix openssl@1.1) \
-#       --without-javac \
-#       --enable-darwin-64bit \
-#       --enable-kernel-poll \
-#       --with-dynamic-trace=dtrace"
-
-# Use OPENBLAS for numpy install on M1
-# See: https://lifesaver.codes/answer/bld-fail-to-build-on-apple-m1-17807
-OPENBLAS="$(brew --prefix openblas)"
-
-# Pyenv
-#PATH=$(pyenv root)/shims:$PATH
-
-# Bat config (https://github.com/sharkdp/bat)
 export BAT_THEME="1337"
 
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+# asdf
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 
-# Flyctrl
-export FLYCTL_INSTALL="/Users/brad/.fly"
+# Fly
+export FLYCTL_INSTALL="$HOME/.fly"
 export PATH="$FLYCTL_INSTALL/bin:$PATH"
-
-# Python ASDF
-# export ASDF_PYTHON_PATCH_URL="https://github.com/python/cpython/commit/8ea6353.patch?full_index=1"
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
@@ -173,29 +59,86 @@ fi
 unset __conda_setup
 # <<< conda initialize <<<
 
-# bun completions
-[ -s "/Users/brad/.bun/_bun" ] && source "/Users/brad/.bun/_bun"
-
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-
-# JDK for React Native Android
+# JDK and Android SDK for React Native
 export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools"
 
-# Android Studio settings
-export ANDROID_HOME=$HOME/Library/Android/sdk
-export PATH=$PATH:$ANDROID_HOME/emulator
-export PATH=$PATH:$ANDROID_HOME/platform-tools
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.opencode/bin:$PATH"
 
 # Private keys and tokens live outside this file
 [[ -f ~/.zsh_secrets ]] && source ~/.zsh_secrets
 
-export PATH="$HOME/.local/bin:$PATH"
+# ---------------------------------------------------------------- Completion
+autoload -Uz compinit
+[[ -d ~/.cache/zsh ]] || mkdir -p ~/.cache/zsh
+if [[ -n ~/.cache/zsh/zcompdump(#qN.mh+24) ]]; then
+  compinit -d ~/.cache/zsh/zcompdump          # full rebuild once a day
+else
+  compinit -C -d ~/.cache/zsh/zcompdump
+fi
+zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}' 'r:|=*' 'l:|=* r:|=*'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' menu no                # fzf-tab draws the menu
+zstyle ':completion:*:descriptions' format '[%d]'
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always --icons $realpath'
+zstyle ':fzf-tab:complete:z:*' fzf-preview 'eza -1 --color=always --icons $realpath'
 
-# opencode
-export PATH=/Users/brad/.opencode/bin:$PATH
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
+
+# ---------------------------------------------------------------- Plugins
+# Listed in ~/.zsh_plugins.txt
+source /opt/homebrew/opt/antidote/share/antidote/antidote.zsh
+antidote load
+
+# ---------------------------------------------------------------- Tools
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
+source <(fzf --zsh)                           # Ctrl-R history, Ctrl-T files, Alt-C cd
+eval "$(zoxide init zsh)"                     # z <dir>, zi for a picker
+
+# ---------------------------------------------------------------- Aliases
+alias zshrc="nvim ~/.zshrc"
+alias src="source ~/.zshrc"
+alias vim="nvim"
+alias nvc="nvim ~/.config/nvim"
+alias df="nvim ~/Code/dotfiles"
+alias ssl="local-ssl-proxy --key ~/Code/hooplocal.dev-key.pem --cert ~/Code/hooplocal.dev.pem --source 443 --target"
+
+alias ls="eza --icons --group-directories-first"
+alias l="eza -lah --icons --group-directories-first --git"
+alias ll="eza -lh --icons --group-directories-first --git"
+alias la="eza -lah --icons --group-directories-first --git"
+alias lt="eza --tree --level=2 --icons --group-directories-first"
+alias ...="cd ../.."
+alias ....="cd ../../.."
+
+# ---------------------------------------------------------------- Prompt
+# Configured in ~/.config/starship.toml
+eval "$(starship init zsh)"
+
+# Collapse finished prompts to a single "❯" line so scrollback stays compact.
+zle-line-init() {
+  emulate -L zsh
+  [[ $CONTEXT == start ]] || return 0
+  while true; do
+    zle .recursive-edit
+    local -i ret=$?
+    [[ $ret == 0 && $KEYS == $'\4' ]] || break
+    [[ -o ignore_eof ]] || exit 0
+  done
+  local saved_prompt=$PROMPT saved_rprompt=$RPROMPT
+  PROMPT='%F{green}❯%f ' RPROMPT=''
+  zle .reset-prompt
+  PROMPT=$saved_prompt RPROMPT=$saved_rprompt
+  if (( ret )); then zle .send-break; else zle .accept-line; fi
+  return ret
+}
+zle -N zle-line-init

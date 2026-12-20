@@ -1,8 +1,7 @@
 return {
   {
-    "windwp/nvim-ts-autotag", -- Autclose of tags
-    dependencies = {
-      "nvim-treesitter/nvim-treesitter",
-    },
+    "windwp/nvim-ts-autotag", -- Autoclose of tags
+    event = { "BufReadPre", "BufNewFile" },
+    opts = {},
   },
 }

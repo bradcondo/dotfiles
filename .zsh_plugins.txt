@@ -1,0 +1,5 @@
+# Loaded by antidote from ~/.zshrc. After editing, open a new shell.
+# Update all plugins with: antidote update
+Aloxaf/fzf-tab
+zsh-users/zsh-autosuggestions
+zsh-users/zsh-syntax-highlighting

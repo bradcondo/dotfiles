@@ -1,7 +1,9 @@
 return {
   {
     "iamcco/markdown-preview.nvim",
-    run = function()
+    cmd = { "MarkdownPreview", "MarkdownPreviewStop", "MarkdownPreviewToggle" },
+    ft = { "markdown" },
+    build = function()
       vim.fn["mkdp#util#install"]()
     end,
   },

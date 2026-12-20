@@ -5,7 +5,7 @@ return {
     lsp = {
       auto_attach = true,
       preference = {
-        ts_ls = 1,
+        vtsls = 1,
         graphql = 2,
       },
     },

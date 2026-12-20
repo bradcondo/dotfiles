@@ -4,7 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-cp ~/.zshrc ~/.zprofile ~/.tmux.conf ~/.p10k.zsh .
+cp ~/.zshrc ~/.zprofile ~/.zsh_plugins.txt ~/.tmux.conf .
+cp ~/.config/starship.toml starship.toml
+mkdir -p ghostty && cp "$HOME/Library/Application Support/com.mitchellh.ghostty/config" ghostty/config
 rm -rf nvim && cp -R ~/.config/nvim nvim
 find . -name .DS_Store -delete
 
