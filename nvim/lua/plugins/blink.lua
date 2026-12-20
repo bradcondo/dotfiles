@@ -26,8 +26,8 @@ return {
         ["<S-Tab>"] = { "snippet_backward", "fallback" },
       },
       completion = {
-        -- nothing is selected until you move, so <CR> stays a plain newline
-        list = { selection = { preselect = false, auto_insert = true } },
+        -- the top item is highlighted as soon as the menu opens, so <CR> accepts it
+        list = { selection = { preselect = true, auto_insert = false } },
         documentation = { auto_show = true, auto_show_delay_ms = 200 },
       },
       signature = { enabled = true },
