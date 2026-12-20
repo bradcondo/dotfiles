@@ -113,7 +113,6 @@ alias vim="nvim"
 alias nvc="nvim ~/.config/nvim"
 alias df="nvim ~/Code/dotfiles"
 alias ssl="local-ssl-proxy --key ~/Code/hooplocal.dev-key.pem --cert ~/Code/hooplocal.dev.pem --source 443 --target"
-alias proxy="ngrok http --domain=related-helping-halibut.ngrok-free.app"
 
 # Enable command history in iex
 export ERL_AFLAGS="-kernel shell_history enabled"
