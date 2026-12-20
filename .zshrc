@@ -121,7 +121,7 @@ alias ...="cd ../.."
 alias ....="cd ../../.."
 
 # ---------------------------------------------------------------- Functions
-# tsnew <name>: new TypeScript console project that runs with no build step
+# tsnew <name>: new TypeScript console project with Prettier, ESLint and Vitest
 tsnew() {
   [[ -n $1 ]] || { echo "usage: tsnew <name>" >&2; return 1; }
   mkdir -p "$1" && cd "$1" || return
@@ -129,8 +129,14 @@ tsnew() {
   npm pkg set type=module \
     scripts.start="node --experimental-strip-types --no-warnings main.ts" \
     scripts.dev="node --experimental-strip-types --no-warnings --watch main.ts" \
-    scripts.check="tsc"
-  npm install --save-dev --silent typescript @types/node
+    scripts.check="tsc" \
+    scripts.lint="eslint ." \
+    scripts.format="prettier --write ." \
+    scripts.test="vitest run" \
+    scripts.test:watch="vitest"
+  # typescript-eslint supports TypeScript below 6.1, so stay on 6.0.x
+  npm install --save-dev --silent "typescript@~6.0" @types/node \
+    prettier eslint @eslint/js typescript-eslint eslint-config-prettier vitest || return
   cat > tsconfig.json <<'EOF'
 {
   "compilerOptions": {
@@ -144,7 +150,39 @@ tsnew() {
   }
 }
 EOF
-  [[ -e main.ts ]] || echo 'console.log("ready");' > main.ts
+  cat > eslint.config.js <<'EOF'
+import eslint from "@eslint/js";
+import { defineConfig } from "eslint/config";
+import tseslint from "typescript-eslint";
+import prettier from "eslint-config-prettier";
+
+export default defineConfig(
+  { ignores: ["node_modules", "dist", "coverage"] },
+  eslint.configs.recommended,
+  tseslint.configs.recommended,
+  prettier, // turns off lint rules that would fight Prettier
+);
+EOF
+  echo '{ "printWidth": 100 }' > .prettierrc   # Prettier's defaults, with longer lines than its 80
+  printf 'node_modules\ndist\ncoverage\n' > .gitignore
+  printf 'node_modules\ndist\ncoverage\npackage-lock.json\n' > .prettierignore
+  if [[ ! -e main.ts ]]; then
+    cat > main.ts <<'EOF'
+export function greet(name: string): string {
+  return `hello, ${name}`;
+}
+
+console.log(greet("world"));
+EOF
+    cat > main.test.ts <<'EOF'
+import { expect, test } from "vitest";
+import { greet } from "./main.ts";
+
+test("greet", () => {
+  expect(greet("brad")).toBe("hello, brad");
+});
+EOF
+  fi
   npm start
 }
 
