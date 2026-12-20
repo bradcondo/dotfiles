@@ -6,7 +6,7 @@
 -- In the answer window:  a = ask a follow-up,  q or <Esc> = close.
 local M = {}
 
-M.model = "haiku" -- any alias or model id that `claude --model` accepts
+M.model = "fable" -- any alias or model id that `claude --model` accepts
 
 local SYSTEM = table.concat({
   "You answer quick lookups for a developer working in Neovim.",
