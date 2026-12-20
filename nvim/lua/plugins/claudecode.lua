@@ -4,6 +4,20 @@ return {
   {
     "coder/claudecode.nvim",
     dependencies = { "folke/snacks.nvim" },
+    init = function()
+      -- In the Claude pane keys go to Claude, so window navigation needs its own
+      -- mapping there. Only <C-h> is taken: Claude uses <C-j> (new line),
+      -- <C-k> (delete to end of line) and <C-l> (redraw) itself.
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "claudecode",
+        callback = function(args)
+          vim.keymap.set("t", "<C-h>", "<C-\\><C-n><Cmd>TmuxNavigateLeft<CR>", {
+            buffer = args.buf,
+            desc = "Leave Claude and move to the window on the left",
+          })
+        end,
+      })
+    end,
     opts = {
       terminal = {
         -- Claude runs in a split inside Neovim. "auto" would instead open a
