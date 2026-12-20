@@ -120,6 +120,34 @@ alias lt="eza --tree --level=2 --icons --group-directories-first"
 alias ...="cd ../.."
 alias ....="cd ../../.."
 
+# ---------------------------------------------------------------- Functions
+# tsnew <name>: new TypeScript console project that runs with no build step
+tsnew() {
+  [[ -n $1 ]] || { echo "usage: tsnew <name>" >&2; return 1; }
+  mkdir -p "$1" && cd "$1" || return
+  npm init -y >/dev/null
+  npm pkg set type=module \
+    scripts.start="node --experimental-strip-types --no-warnings main.ts" \
+    scripts.dev="node --experimental-strip-types --no-warnings --watch main.ts" \
+    scripts.check="tsc"
+  npm install --save-dev --silent typescript @types/node
+  cat > tsconfig.json <<'EOF'
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "nodenext",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "types": ["node"]
+  }
+}
+EOF
+  [[ -e main.ts ]] || echo 'console.log("ready");' > main.ts
+  npm start
+}
+
 # ---------------------------------------------------------------- Prompt
 # Configured in ~/.config/starship.toml
 eval "$(starship init zsh)"

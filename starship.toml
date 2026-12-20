@@ -1,88 +1,117 @@
 # Starship prompt. Docs: https://starship.rs/config/
-# Colours follow the Kanagawa palette used in Neovim and Ghostty.
+#
+# Rebuilds the old Powerlevel10k "rainbow" look: a framed two-line prompt with
+# rounded colour segments, status/versions/clock on the right. Colours are the
+# terminal's own palette, so they follow the Ghostty theme.
+#
+# The previous minimal version is in ~/.config-backups/.
 
 add_newline = false
 command_timeout = 1000
 
 format = """
-$os$directory$git_branch$git_state$git_status$nodejs$elixir$ruby$python$swift$fill$cmd_duration$jobs$time
-$character"""
+[╭─](238)\
+[](fg:white)$os\
+[](fg:white bg:blue)$directory[](fg:blue) \
+$git_branch$git_state$git_status\
+$fill\
+$status$cmd_duration$jobs\
+$nodejs$elixir$ruby$python$swift$golang$rust\
+$time[─╮](238)
+[╰─](238) """
+
+right_format = "[─╯](238)"
+
+[fill]
+symbol = "·"
+style = "238"
 
 [os]
 disabled = false
-style = "#7E9CD8"
+style = "fg:black bg:white"
+format = "[$symbol ]($style)"
 [os.symbols]
-Macos = " "
+Macos = ""
 
 [directory]
-style = "bold #7E9CD8"
+style = "bold fg:bright-white bg:blue"
+format = "[ $path$read_only ]($style)"
 truncation_length = 4
-truncate_to_repo = true
-read_only = " 󰌾"
+truncate_to_repo = false
+truncation_symbol = "…/"
+read_only = " "
 
+# ---- git: one green segment, branch plus counts
 [git_branch]
-symbol = " "
-style = "#98BB6C"
-format = "[$symbol$branch]($style) "
-
-[git_status]
-style = "#E6C384"
-format = '([$all_status$ahead_behind]($style) )'
-ahead = "⇡${count}"
-behind = "⇣${count}"
-diverged = "⇡${ahead_count}⇣${behind_count}"
-modified = "!${count}"
-staged = "+${count}"
-untracked = "?${count}"
-stashed = "*${count}"
-deleted = "✘${count}"
-conflicted = "~${count}"
+symbol = ""
+format = "[](fg:green)[$symbol $branch ](fg:black bg:green)"
 
 [git_state]
-style = "#E46876"
+format = '[\($state( $progress_current/$progress_total)\) ](bold fg:black bg:green)'
 
-[fill]
-symbol = " "
+[git_status]
+format = "[($all_status$ahead_behind )](fg:black bg:green)[](fg:green) "
+ahead = "⇡${count} "
+behind = "⇣${count} "
+diverged = "⇡${ahead_count} ⇣${behind_count} "
+conflicted = "~${count} "
+staged = "+${count} "
+modified = "!${count} "
+deleted = "✘${count} "
+renamed = "»${count} "
+untracked = "?${count} "
+stashed = "*${count} "
 
-[nodejs]
-symbol = " "
-style = "#76946A"
-format = "[$symbol$version]($style) "
-
-[elixir]
-symbol = " "
-style = "#957FB8"
-format = "[$symbol$version]($style) "
-
-[ruby]
-symbol = " "
-style = "#E46876"
-format = "[$symbol$version]($style) "
-
-[python]
-symbol = " "
-style = "#E6C384"
-format = '[$symbol$version( \($virtualenv\))]($style) '
-
-[swift]
-symbol = " "
-style = "#FFA066"
-format = "[$symbol$version]($style) "
+# ---- right side
+[status]
+disabled = false
+format = "[](fg:237)[$symbol$common_meaning$signal_name$maybe_int]($style)[](fg:237) "
+style = "fg:red bg:237"
+success_symbol = "[✔](fg:green bg:237)"
+symbol = "✘ "
+not_executable_symbol = "✘ "
+not_found_symbol = "✘ "
+sigint_symbol = "✘ "
+signal_symbol = "✘ "
+success_style = "fg:green bg:237"
 
 [cmd_duration]
 min_time = 3000
-style = "#727169"
-format = "[ $duration]($style) "
+format = "[](fg:yellow)[$duration ](fg:black bg:yellow)[](fg:yellow) "
 
 [jobs]
-style = "#7FB4CA"
+format = "[](fg:cyan)[$symbol$number](fg:black bg:cyan)[](fg:cyan) "
+symbol = " "
+
+[nodejs]
+format = "[](fg:white)[$version ](fg:black bg:white)[](fg:white) "
+version_format = "${raw}"
+
+[elixir]
+format = "[](fg:white)[$version ](fg:black bg:white)[](fg:white) "
+version_format = "${raw}"
+
+[ruby]
+format = "[](fg:white)[$version ](fg:black bg:white)[](fg:white) "
+version_format = "${raw}"
+
+[python]
+format = '[](fg:white)[$version( \($virtualenv\)) ](fg:black bg:white)[](fg:white) '
+version_format = "${raw}"
+
+[swift]
+format = "[](fg:white)[$version ](fg:black bg:white)[](fg:white) "
+version_format = "${raw}"
+
+[golang]
+format = "[](fg:white)[$version ](fg:black bg:white)[](fg:white) "
+version_format = "${raw}"
+
+[rust]
+format = "[](fg:white)[$version ](fg:black bg:white)[](fg:white) "
+version_format = "${raw}"
 
 [time]
 disabled = false
-style = "#54546D"
-format = "[$time]($style)"
-time_format = "%H:%M"
-
-[character]
-success_symbol = "[❯](bold #98BB6C)"
-error_symbol = "[❯](bold #E46876)"
+time_format = "%I:%M:%S %p"
+format = "[](fg:white)[$time ](fg:black bg:white)[](fg:white)"
