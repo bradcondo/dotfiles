@@ -22,7 +22,7 @@ return {
         ["<C-e>"] = { "hide", "fallback" },
         ["<CR>"] = { "accept", "fallback" },
         ["<C-y>"] = { "select_and_accept", "fallback" },
-        ["<Tab>"] = { "snippet_forward", "fallback" },
+        ["<Tab>"] = { "select_and_accept", "snippet_forward", "fallback" },
         ["<S-Tab>"] = { "snippet_backward", "fallback" },
       },
       completion = {
