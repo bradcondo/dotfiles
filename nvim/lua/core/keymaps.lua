@@ -129,3 +129,8 @@ end, { desc = "[O]rganize [i]mports" })
 bind({ "n", "x" }, "<leader>cq", function()
   require("core.ask").ask()
 end, { desc = "Claude: quick question (includes selection)" })
+
+-- Run `npm run input` in a floating terminal that stays open; q closes it
+bind("n", "<leader>ri", function()
+  Snacks.terminal.open("npm run input", { interactive = false, win = { bo = { bufhidden = "wipe" } } })
+end, { desc = "[R]un npm run [i]nput" })
