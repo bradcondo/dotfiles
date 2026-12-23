@@ -35,6 +35,10 @@ return {
         default = { "lsp", "snippets", "buffer", "path" },
         per_filetype = { lua = { inherit_defaults = true, "lazydev" } },
         providers = {
+          -- snippets and buffer words only appear after two typed characters, and the
+          -- everywhere-snippets (date, time, uuid, lorem...) are switched off
+          snippets = { min_keyword_length = 2, opts = { global_snippets = {} } },
+          buffer = { min_keyword_length = 2 },
           lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 },
         },
       },
